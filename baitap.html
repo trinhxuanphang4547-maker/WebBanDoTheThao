@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TXP WC 2026 Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link rel="stylesheet" href="./baitapp.css">
+</head>
+
+<body>
+    <div class="overlay" id="overlay"></div>
+    <header>
+        <div class="logo">
+            ⚽ <span>TXP WC26</span>
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Tìm đội tuyển...">
+        </div>
+        <div class="user-btn" onclick="openAuth()">
+            <i class="fa-solid fa-user"></i>
+        </div>
+        <div class="cart-btn" id="cartButton">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <div class="cart-count" id="cartCount">0</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>WORLD CUP 2026</h1>
+            <p>Bộ sưu tập áo thi đấu chính thức World Cup 2026</p>
+        </div>
+    </section>
+
+    <div class="menu">
+        <button class="continent-btn active" data-continent="all">🌐 Tất cả</button>
+        <button class="continent-btn" data-continent="america">🌎 Châu Mỹ</button>
+        <button class="continent-btn" data-continent="europe">🌍 Châu Âu</button>
+        <button class="continent-btn" data-continent="asia">🌏 Châu Á</button>
+        <button class="continent-btn" data-continent="africa">🌍 Châu Phi</button>
+        <button class="continent-btn" data-continent="oceania">🏝️ Châu Đại Dương</button>
+    </div>
+
+    <div class="products" id="products"></div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+
+        <div class="cart-header">
+            <h2>🛒 Giỏ hàng</h2>
+            <i class="fa-solid fa-xmark" style="font-size:28px;cursor:pointer" onclick="closeCart()"></i>
+        </div>
+        <div class="cart-items" id="cartItems">
+        </div>
+        <div class="cart-footer">
+            <h2 style="margin-bottom:15px;">
+                Tổng:
+                <span id="cartTotal" style="color:#dc2626;">
+                    0đ
+                </span>
+            </h2>
+            <button class="checkout-btn" onclick="checkout()">THANH TOÁN
+            </button>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="auth-modal" id="authModal">
+        <div class="auth-box">
+            <div class="close-auth" onclick="closeAuth()">✕
+            </div>
+            <h2>Đăng nhập</h2>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="login()">Đăng nhập</button>
+            <button onclick="register()" class="register-btn">Đăng ký</button>
+            <div id="welcome"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo">⚽ <span>TXP WC26</span></div>
+                <p>Web bán đồ thể thao World Cup 2026 uy tín nhất Việt Nam. Áo thi đấu chính hãng các đội tuyển trên
+                    toàn thế giới.</p>
+            </div>
+            <div class="footer-contact">
+                <h4>Thông tin liên hệ</h4>
+                <p>📱 Zalo: <strong>0886 724 547</strong></p>
+                <p>✉️ trinhxuanphang4547@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 TXP WC26 Store. Luôn đồng hành cùng bạn</span>
+            <span class="tensv">👤 Trịnh Xuân Phạng</span>
+            <span class="badge-sv">MSSV: DH52301498</span>
+        </div>
+    </footer>
+
+    <script src="./scr.js"></script>
+
+</body>
+
+</html>
