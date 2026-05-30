@@ -116,6 +116,7 @@ function renderProducts(data) {
 // Bộ lọc châu lục
 document.querySelectorAll(".continent-btn").forEach(btn => {
     btn.addEventListener("click", function () {
+        if (this.id === 'labBtn') return;
         document.querySelectorAll(".continent-btn").forEach(b => b.classList.remove("active"));
         this.classList.add("active");
         currentContinent = this.dataset.continent;
@@ -233,7 +234,8 @@ function login() {
     }
 }
 
-
-
+document.getElementById('labBtn').addEventListener('click', () => {
+    document.getElementById('labSection').scrollIntoView({ behavior: 'smooth' });
+});
 renderProducts(productsData);
 updateCart();

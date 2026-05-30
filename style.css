@@ -502,3 +502,61 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+.lab-toggle-btn {
+    display: block;
+    margin: 30px auto;
+    padding: 14px 40px;
+    background: #e8601c;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.lab-toggle-btn:hover {
+    background: #c94d10;
+    transform: translateY(-2px);
+}
+
+.lab-section {
+    padding: 30px 40px;
+    background: #1e293b;
+}
+
+.lab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.lab-card {
+    background: #0f172a;
+    border: 1px solid rgba(232,96,28,0.3);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.lab-card h3 {
+    color: #e8601c;
+    font-size: 18px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.lab-card a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 5px 0;
+    transition: .2s;
+}
+
+.lab-card a:hover {
+    color: #e8601c;
+    padding-left: 6px;
+}

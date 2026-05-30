@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab8_bai3_v2</title>
+    <style>
+        body {
+            background-color: grey;
+            font-size: larger;
+        }
+        
+        #container {
+            width: fit-content;
+            margin: 0 auto;
+            background-color: whitesmoke;
+            text-align: center;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        h2 {
+            text-align: center;
+            margin: 0px;
+            padding: 10px;
+            border-bottom: 1px solid grey;
+        }
+        
+        #userinfo {
+            padding: 20px;
+            background-color: lightskyblue;
+            text-align: left;
+            display: none; /* luôn ẩn */
+        }
+        span {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+<div id="container">
+    <h2>THÔNG TIN USER</h2>
+	<div>Click 1 cái hiện ra! <br>
+    <span>Click phải ẩn!</span></div>
+    <div id="userinfo"></div>
+</div>
+<script>
+    document.addEventListener("click",function() {
+        // dữ liệu mẫu JSON
+        let jsonString = `{
+            "ten": "Nguyễn Văn A",
+            "namsinh": "198X",
+            "mail": "a.nguyenvan@stu.edu.vn",
+            "diachi": {
+                "thanhpho": "Hồ chí minh",
+                "phuong": "phường Chánh hưng",
+                "sonha": "180 Cao lỗ"
+            }
+        }`;
+
+        //parse thành object js
+        let userData = JSON.parse(jsonString);
+
+        // Hàm hiển thị thông tin user
+
+        function hienthiinfo(data) {
+            var userInfoElement = document.getElementById("userinfo");
+            userInfoElement.style.display = "block"; // set lại block hiện ra
+            userInfoElement.innerHTML = `
+                <div><strong>Tên:</strong> ${data.ten}</div>
+                <div><strong>Năm sinh:</strong> ${data.namsinh}</div>
+                <div><strong>Mail:</strong> ${data.mail}</div>
+                <div><strong>Địa chỉ:</strong> ${data.diachi.sonha}, ${data.diachi.phuong}, ${data.diachi.thanhpho}</div>
+            `;
+        }
+        hienthiinfo(userData); //gọi hàm
+    });
+    document.addEventListener("contextmenu", (event)=> {
+        event.preventDefault(); //ngăn không hiện menu mặc định của trình duyệt
+        var userInfoElement = document.getElementById("userinfo");
+        userInfoElement.style.display = "none"; // set lại none ẩn lại
+        userInfoElement.innerHTML = "";
+    });
+
+</script>
+
+</div>
+</body>
+</html>
